@@ -263,7 +263,7 @@ window.CATALOG = {
    "color": "#6E7B4A",
    "dir": "MLS-JA天然系列（木皮、真丝、亚麻）",
    "tagline": "原木木皮 · 真丝丝麻 · 手工拼贴",
-   "intro": "取自天然材质的软装墙面产品线，包含天然木皮、真丝与丝麻、马尼拉麻与亚麻、剑麻、马尾毛、压皱工艺等多个子类，并有手工木皮拼贴系列，主打自然肌理与温润触感。",
+   "intro": "取自天然材质的软装墙面产品线，包含天然木皮、真丝与丝麻、马尼拉麻与亚麻、剑麻、马尾毛、麂皮绒、压皱工艺等多个子类，并有手工木皮拼贴系列，主打自然肌理与温润触感。",
    "highlights": [
     "天然可再生材质",
     "手工拼贴工艺",
@@ -452,6 +452,66 @@ window.CATALOG = {
       "hd/ja/FW19-06.webp",
       "hd/ja/FW19-07.webp"
      ]
+    },
+    {
+     "code": "N147",
+     "name": "MLSBM-N147",
+     "en": "Suede N147",
+     "tags": [
+      "麂皮绒",
+      "素色"
+     ],
+     "pages": [
+      "img/ja/N147-01.jpg",
+      "img/ja/N147-02.jpg",
+      "img/ja/N147-03.jpg",
+      "img/ja/N147-04.jpg",
+      "img/ja/N147-05.jpg",
+      "img/ja/N147-06.jpg",
+      "img/ja/N147-07.jpg",
+      "img/ja/N147-08.jpg",
+      "img/ja/N147-09.jpg",
+      "img/ja/N147-10.jpg",
+      "img/ja/N147-11.jpg",
+      "img/ja/N147-12.jpg",
+      "img/ja/N147-13.jpg",
+      "img/ja/N147-14.jpg",
+      "img/ja/N147-15.jpg",
+      "img/ja/N147-16.jpg",
+      "img/ja/N147-17.jpg"
+     ],
+     "count": 17
+    },
+    {
+     "code": "P906",
+     "name": "MLSBM-P906",
+     "en": "Suede P906",
+     "tags": [
+      "麂皮绒",
+      "素色"
+     ],
+     "pages": [
+      "img/ja/P906-01.jpg",
+      "img/ja/P906-02.jpg",
+      "img/ja/P906-03.jpg",
+      "img/ja/P906-04.jpg",
+      "img/ja/P906-05.jpg",
+      "img/ja/P906-06.jpg",
+      "img/ja/P906-07.jpg",
+      "img/ja/P906-08.jpg",
+      "img/ja/P906-09.jpg",
+      "img/ja/P906-10.jpg",
+      "img/ja/P906-11.jpg",
+      "img/ja/P906-12.jpg",
+      "img/ja/P906-13.jpg",
+      "img/ja/P906-14.jpg",
+      "img/ja/P906-15.jpg",
+      "img/ja/P906-16.jpg",
+      "img/ja/P906-17.jpg",
+      "img/ja/P906-18.jpg",
+      "img/ja/P906-19.jpg"
+     ],
+     "count": 19
     }
    ]
   },
@@ -924,66 +984,6 @@ window.CATALOG = {
     "柔和吸光"
    ],
    "books": [
-    {
-     "code": "N147",
-     "name": "MLSBM-N147",
-     "en": "Suede N147",
-     "tags": [
-      "麂皮绒",
-      "素色"
-     ],
-     "pages": [
-      "img/suede/N147-01.jpg",
-      "img/suede/N147-02.jpg",
-      "img/suede/N147-03.jpg",
-      "img/suede/N147-04.jpg",
-      "img/suede/N147-05.jpg",
-      "img/suede/N147-06.jpg",
-      "img/suede/N147-07.jpg",
-      "img/suede/N147-08.jpg",
-      "img/suede/N147-09.jpg",
-      "img/suede/N147-10.jpg",
-      "img/suede/N147-11.jpg",
-      "img/suede/N147-12.jpg",
-      "img/suede/N147-13.jpg",
-      "img/suede/N147-14.jpg",
-      "img/suede/N147-15.jpg",
-      "img/suede/N147-16.jpg",
-      "img/suede/N147-17.jpg"
-     ],
-     "count": 17
-    },
-    {
-     "code": "P906",
-     "name": "MLSBM-P906",
-     "en": "Suede P906",
-     "tags": [
-      "麂皮绒",
-      "素色"
-     ],
-     "pages": [
-      "img/suede/P906-01.jpg",
-      "img/suede/P906-02.jpg",
-      "img/suede/P906-03.jpg",
-      "img/suede/P906-04.jpg",
-      "img/suede/P906-05.jpg",
-      "img/suede/P906-06.jpg",
-      "img/suede/P906-07.jpg",
-      "img/suede/P906-08.jpg",
-      "img/suede/P906-09.jpg",
-      "img/suede/P906-10.jpg",
-      "img/suede/P906-11.jpg",
-      "img/suede/P906-12.jpg",
-      "img/suede/P906-13.jpg",
-      "img/suede/P906-14.jpg",
-      "img/suede/P906-15.jpg",
-      "img/suede/P906-16.jpg",
-      "img/suede/P906-17.jpg",
-      "img/suede/P906-18.jpg",
-      "img/suede/P906-19.jpg"
-     ],
-     "count": 19
-    },
     {
      "code": "H153",
      "name": "MLSBM麂皮绒激光图形H153",
