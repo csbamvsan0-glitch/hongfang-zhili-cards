@@ -389,12 +389,33 @@ function openSeries(s) {
   panel.appendChild(hl);
   v.appendChild(panel);
 
+  var groups = [];
+  s.books.forEach(function (b) {
+    var gname = b.group || '';
+    var g = null;
+    for (var i = 0; i < groups.length; i++) if (groups[i].name === gname) g = groups[i];
+    if (!g) { g = { name: gname, books: [] }; groups.push(g); }
+    g.books.push(b);
+  });
+  var grouped = groups.length > 1 || (groups[0] && groups[0].name);
+
   var sh = tag('div', 'sh');
   sh.appendChild(tag('div', 'sh-t', '面料册清单'));
-  sh.appendChild(tag('div', 'sh-s', '共 ' + s.books.length + ' 本'));
+  sh.appendChild(tag('div', 'sh-s', '共 ' + s.books.length + ' 本' + (grouped ? ' · ' + groups.length + ' 个产品线' : '')));
   v.appendChild(sh);
 
-  s.books.forEach(function (b) { v.appendChild(makeBookRow(s, b)); });
+  groups.forEach(function (g) {
+    if (grouped && g.name) {
+      var gh = tag('div', 'sh');
+      gh.style.padding = '18px 0 8px';
+      var gt = tag('div', 'sh-t', g.name);
+      gt.style.fontSize = '14px';
+      gh.appendChild(gt);
+      gh.appendChild(tag('div', 'sh-s', g.books.length + ' 本'));
+      v.appendChild(gh);
+    }
+    g.books.forEach(function (b) { v.appendChild(makeBookRow(s, b)); });
+  });
 
   var note = tag('div', 'note');
   note.textContent = '点击任意册子即可逐页翻阅高清色卡。本站仅提供在线阅读，不提供原册文件下载。';
