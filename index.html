@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2B2118">
+<meta name="referrer" content="no-referrer">
+<title>深圳红坊织里特殊材料中心</title>
+<style>
+/* SECTION: reset */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:#F5F0E8;color:#2B2118;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit}
+canvas{display:block}
+
+/* SECTION: shell */
+.shell{width:100%;max-width:620px;margin:0 auto;padding:0 18px 96px}
+.view{display:none}
+.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* SECTION: topbar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(43,33,24,.97);color:#fff}
+.topbar-in{max-width:620px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px;min-height:50px}
+.tb-back{width:32px;height:32px;flex:0 0 auto;display:none;align-items:center;justify-content:center;font-size:24px;color:#E4C68A;line-height:1}
+.tb-back.on{display:flex}
+.tb-t{flex:1;min-width:0;font-size:15px;font-weight:600;letter-spacing:.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tb-s{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:2px;flex:0 0 auto}
+
+/* SECTION: hero */
+.hero{padding:30px 0 22px}
+.hero-eyebrow{font-size:11px;letter-spacing:3px;color:#B08542;margin-bottom:12px}
+.hero-h{margin:0;font-size:30px;font-weight:700;letter-spacing:2px;line-height:1.32}
+.hero-rule{width:46px;height:3px;background:#B08542;margin:18px 0 14px}
+.hero-sub{margin:0;font-size:13px;color:#7A6A57;letter-spacing:.5px}
+
+/* SECTION: stats */
+.stats{display:flex;align-items:stretch;background:#2B2118;border-radius:14px;padding:18px 0}
+.stat{flex:1;min-width:0;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:#E4C68A}
+.stat-l{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px}
+.stat-div{width:1px;background:rgba(255,255,255,.16)}
+
+/* SECTION: section head */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:26px 0 12px}
+.sh-t{font-size:17px;font-weight:700;letter-spacing:.5px}
+.sh-s{font-size:11px;color:#9A8F82;flex:0 0 auto}
+
+/* SECTION: series card */
+.scard{width:100%;text-align:left;display:block;background:#fff;border-radius:14px;padding:18px;border-left:5px solid var(--c,#8C5A3C);margin-bottom:12px;box-shadow:0 4px 16px rgba(43,33,24,.06)}
+.scard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.scard-code{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--c,#8C5A3C)}
+.scard-cnt{font-size:11px;color:#9A8F82}
+.scard-n{font-size:19px;font-weight:700;margin:7px 0 4px}
+.scard-tl{font-size:12.5px;color:#7A6A57;margin:0}
+.scard-foot{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #EFE8DB;font-size:12px}
+.scard-mat{flex:1;min-width:0;color:#5C4E3D;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scard-go{color:#C8BCA9;font-size:18px;line-height:1}
+
+/* SECTION: series header */
+.shero{margin:0 -18px 18px;padding:26px 18px 22px;color:#fff;background:var(--c,#8C5A3C)}
+.shero-code{font-size:11px;letter-spacing:2px;opacity:.8}
+.shero-n{font-size:26px;font-weight:700;letter-spacing:1.5px;margin:8px 0 6px}
+.shero-full{font-size:12px;opacity:.82;line-height:1.5}
+.shero-meta{margin-top:14px;font-size:12px;opacity:.9}
+
+/* SECTION: panel */
+.panel{background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(43,33,24,.05)}
+.p-label{font-size:11px;letter-spacing:2px;color:#B08542;margin-bottom:8px}
+.p-body{font-size:13.5px;color:#4A3E31;line-height:1.8}
+.p-rule{height:1px;background:#E7DFD2;margin:16px 0}
+.hl{display:flex;flex-wrap:wrap;gap:4px 0}
+.hl-i{flex:1 1 50%;min-width:0;font-size:12.5px;color:#5C4E3D;display:flex;align-items:center;gap:7px}
+.hl-i::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#8C5A3C);flex:0 0 auto}
+
+/* SECTION: book row */
+.brow{width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(43,33,24,.05)}
+.sw{width:46px;height:46px;flex:0 0 auto;border-radius:8px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 3px,transparent 3px 7px),var(--c,#8C5A3C);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;overflow:hidden}
+.sw span{padding:0 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.brow-b{flex:1;min-width:0}
+.brow-n{font-size:14.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brow-m{font-size:11.5px;color:#9A8F82;margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brow-r{flex:0 0 auto;display:flex;align-items:center}
+.brow-go{color:#C8BCA9;font-size:18px;line-height:1}
+
+/* SECTION: buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:999px;font-size:13.5px;background:#2B2118;color:#fff}
+.btn.ghost{background:transparent;border:1px solid #C8BCA9;color:#5C4E3D}
+.btn.mt{margin-top:14px}
+.note{margin-top:22px;padding:16px;background:#EFE6D6;border-radius:12px;font-size:12px;color:#6B5C49;line-height:1.75}
+
+/* SECTION: search */
+.sb{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 8px 6px 16px;margin-top:20px;box-shadow:0 3px 12px rgba(43,33,24,.05)}
+.sb input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:16px;padding:10px 0;color:#2B2118}
+.sb input::placeholder{color:#B0A492;font-size:13.5px}
+.sb-clr{flex:0 0 auto;min-width:44px;min-height:40px;font-size:12.5px;color:#B08542;display:none;align-items:center;justify-content:center}
+.sb-clr.on{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{min-height:34px;padding:7px 15px;border-radius:999px;font-size:12.5px;background:#EFE6D6;color:#6B5C49}
+.chip.on{background:#2B2118;color:#E4C68A}
+.cnt{padding:20px 0 10px;font-size:12px;color:#7A6A57}
+.cnt em{font-style:normal;color:#C8BCA9;margin-left:4px}
+.empty{padding:70px 0;text-align:center;font-size:13px;color:#9A8F82}
+
+/* SECTION: about */
+.comp{background:#fff;border-radius:14px;padding:4px 18px;box-shadow:0 3px 12px rgba(43,33,24,.05)}
+.comp-i{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #F2ECE1;font-size:14px}
+.comp-i:last-child{border-bottom:0}
+.comp-d{width:9px;height:9px;border-radius:50%;background:var(--c,#8C5A3C);flex:0 0 auto}
+.comp-n{flex:1;min-width:0}
+.comp-c{font-size:12px;color:#9A8F82}
+.foot{margin-top:34px;text-align:center;font-size:11px;color:#A89C8C;letter-spacing:1px}
+
+/* SECTION: reader */
+.reader{position:fixed;inset:0;z-index:60;background:#1C1610;display:none;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.reader.on{display:flex}
+.rd-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#241C14;color:#fff}
+.rd-back{min-width:40px;min-height:40px;font-size:24px;color:#E4C68A;display:flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1}
+.rd-t{flex:1;min-width:0;font-size:13.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rd-page{flex:0 0 auto;font-size:12.5px;color:#E4C68A;font-variant-numeric:tabular-nums}
+.rd-stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;background:#1C1610}
+#cv{position:absolute;top:0;left:0;transform-origin:0 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rd-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11.5px;color:rgba(255,255,255,.75);background:rgba(28,22,16,.72);padding:6px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s ease;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.rd-hint.off{opacity:0}
+.rd-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);font-size:13px;background:rgba(28,22,16,.55)}
+.rd-load.off{display:none}
+.rd-spin{width:22px;height:22px;border:2px solid rgba(228,198,138,.35);border-top-color:#E4C68A;border-radius:50%;animation:spin .8s linear infinite;margin-right:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SECTION: tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.98);border-top:1px solid #E7DFD2;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:#9A8F82}
+.tab.on{color:#B08542;font-weight:600}
+.tab-ic{width:20px;height:20px;display:block}
+.tab-ic svg{width:100%;height:100%;display:block}
+
+/* SECTION: responsive */
+@media (min-width:560px){.hero-h{font-size:34px}}
+</style>
+</head>
+<body>
+
+<!-- SECTION: topbar markup -->
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="tb-back" id="back" type="button" aria-label="返回">&lsaquo;</button>
+    <div class="tb-t" id="tbTitle">深圳红坊织里特殊材料中心</div>
+    <div class="tb-s">HF&middot;ZL</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- SECTION: view home -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <div class="hero-eyebrow">SHENZHEN HONGFANG &middot; ZHILI</div>
+      <h1 class="hero-h">深圳红坊织里<br>特殊材料中心</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">特殊墙面材料 &middot; 天然材质 &middot; 国际品牌面料代理</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="stSeries">0</div><div class="stat-l">材料系列</div></div>
+      <div class="stat-div"></div>
+      <div class="stat"><div class="stat-n" id="stBooks">0</div><div class="stat-l">面料册</div></div>
+      <div class="stat-div"></div>
+      <div class="stat"><div class="stat-n" id="stPages">0</div><div class="stat-l">色卡页</div></div>
+    </div>
+
+    <div class="sh">
+      <div class="sh-t">材料系列</div>
+      <div class="sh-s">点击查看册子清单</div>
+    </div>
+    <div id="seriesList"></div>
+
+    <div class="note">本站为选材专用在线阅读版：全部色卡已转为高清页面图，手机可直接逐页翻阅、双指放大查看花色与色号，页内不提供原册文件下载。</div>
+  </section>
+
+  <!-- SECTION: view series -->
+  <section class="view" id="v-series"></section>
+
+  <!-- SECTION: view search -->
+  <section class="view" id="v-search">
+    <div class="sh"><div class="sh-t">找册子</div><div class="sh-s">按系列 / 品牌 / 材质 / 册号</div></div>
+    <div class="sb">
+      <input id="kw" type="search" inputmode="search" placeholder="试试：木皮、Minotti、贝壳、T&amp;B" autocomplete="off">
+      <button class="sb-clr" id="kwClr" type="button">清除</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="cnt" id="cnt"></div>
+    <div id="results"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的面料册，换个关键词试试。</div>
+  </section>
+
+  <!-- SECTION: view about -->
+  <section class="view" id="v-about">
+    <div class="hero">
+      <div class="hero-eyebrow">HONGFANG &middot; ZHILI</div>
+      <h1 class="hero-h" style="font-size:26px">关于中心</h1>
+      <div class="hero-rule"></div>
+    </div>
+    <div class="panel">
+      <div class="p-label">我们做什么</div>
+      <div class="p-body">专注特殊墙面材料与进口软装面料的供应与选材服务。产品线覆盖 3D 立体墙布、天然材质壁布（木皮、真丝、亚麻、马尾毛）、纸编草编藤编墙纸、贝壳墙板与墙纸、铜丝金属壁布，并代理多个意大利一线家具品牌的进口沙发布料。</div>
+      <div class="p-rule"></div>
+      <div class="p-label">适用场景</div>
+      <div class="p-body">高端住宅与样板间、酒店与会所、商业空间背景墙与造型墙、家具软包与沙发定制、设计师选材打样。</div>
+    </div>
+
+    <div class="sh"><div class="sh-t">材料构成</div><div class="sh-s" id="aboutCnt"></div></div>
+    <div class="comp" id="comp"></div>
+
+    <div class="foot">深圳红坊织里特殊材料中心 &middot; 特殊材料选材目录</div>
+  </section>
+</main>
+
+<!-- SECTION: reader markup -->
+<div class="reader" id="reader">
+  <div class="rd-bar">
+    <button class="rd-back" id="rdBack" type="button" aria-label="关闭色卡">&lsaquo;</button>
+    <div class="rd-t" id="rdTitle"></div>
+    <div class="rd-page" id="rdPage"></div>
+  </div>
+  <div class="rd-stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="rd-hint" id="rdHint">左右滑动翻页 &middot; 双指放大 &middot; 双击放大</div>
+    <div class="rd-load" id="rdLoad"><span class="rd-spin"></span>正在载入色卡</div>
+  </div>
+</div>
+
+<!-- SECTION: tabbar markup -->
+<nav class="tabbar">
+  <button class="tab on" type="button" data-tab="home">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+    材料中心
+  </button>
+  <button class="tab" type="button" data-tab="search">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg></span>
+    找册子
+  </button>
+  <button class="tab" type="button" data-tab="about">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8.2v.1"/></svg></span>
+    关于
+  </button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+/* SECTION: data binding */
+var CAT = window.CATALOG || { series: [] };
+var SERIES = CAT.series;
+var ALL = [];
+var TOTAL_PAGES = 0;
+var HOT = ['T&B', 'Minotti', '木皮', '草编', '真丝', '贝壳', '铜丝', '2026'];
+
+SERIES.forEach(function (s) {
+  s.totalPages = s.books.reduce(function (a, b) { return a + b.count; }, 0);
+  TOTAL_PAGES += s.totalPages;
+  s.books.forEach(function (b) {
+    // 两级图片：preview 小图翻页秒开，hd 高清 WebP 放大时再取
+    b.previews = b.pages.map(function (p) { return p.replace(/^img\//, 'preview/'); });
+    b.hds = b.pages.map(function (p) { return p.replace(/^img\//, 'hd/').replace(/\.jpg$/, '.webp'); });
+    ALL.push({
+      s: s, b: b,
+      key: [s.short, s.material, s.name, b.name, b.en, b.code, b.tags.join(' ')].join(' ').toLowerCase()
+    });
+  });
+});
+
+/* SECTION: helpers */
+function el(id) { return document.getElementById(id); }
+function tag(name, cls, text) {
+  var n = document.createElement(name);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function pick(node, cls) { return node.querySelector('.' + cls); }
+
+/* SECTION: book row */
+function makeBookRow(s, b) {
+  var row = tag('button', 'brow');
+  row.type = 'button';
+  row.style.setProperty('--c', s.color);
+
+  var sw = tag('span', 'sw');
+  sw.style.setProperty('--c', s.color);
+  sw.appendChild(tag('span', null, b.code));
+
+  var body = tag('span', 'brow-b');
+  body.appendChild(tag('span', 'brow-n', b.name));
+  body.appendChild(tag('span', 'brow-m', s.short + ' · ' + b.en + ' · ' + b.count + ' 页'));
+
+  var right = tag('span', 'brow-r');
+  right.appendChild(tag('span', 'brow-go', '›'));
+
+  row.appendChild(sw); row.appendChild(body); row.appendChild(right);
+  row.addEventListener('click', function () { openReader(s, b); });
+  return row;
+}
+
+/* SECTION: view switch */
+function show(view, title) {
+  ['home', 'series', 'search', 'about'].forEach(function (v) {
+    el('v-' + v).classList.toggle('on', v === view);
+  });
+  el('tbTitle').textContent = title;
+  el('back').classList.toggle('on', view === 'series');
+  document.querySelectorAll('.tab').forEach(function (t) {
+    var k = t.getAttribute('data-tab');
+    t.classList.toggle('on', view === 'series' ? false : k === view);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* SECTION: render home */
+function renderHome() {
+  el('stSeries').textContent = SERIES.length;
+  el('stBooks').textContent = ALL.length;
+  el('stPages').textContent = TOTAL_PAGES;
+
+  var box = el('seriesList');
+  box.textContent = '';
+  SERIES.forEach(function (s) {
+    var c = tag('button', 'scard');
+    c.type = 'button';
+    c.style.setProperty('--c', s.color);
+
+    var top = tag('span', 'scard-top');
+    top.appendChild(tag('span', 'scard-code', s.code));
+    top.appendChild(tag('span', 'scard-cnt', s.books.length + ' 本 · ' + s.totalPages + ' 页'));
+
+    c.appendChild(top);
+    c.appendChild(tag('span', 'scard-n', s.short));
+    c.appendChild(tag('p', 'scard-tl', s.tagline));
+
+    var foot = tag('span', 'scard-foot');
+    foot.appendChild(tag('span', 'scard-mat', s.material));
+    foot.appendChild(tag('span', 'scard-go', '›'));
+    c.appendChild(foot);
+
+    c.addEventListener('click', function () { openSeries(s); });
+    box.appendChild(c);
+  });
+
+  el('aboutCnt').textContent = ALL.length + ' 本 · ' + TOTAL_PAGES + ' 页';
+  var comp = el('comp');
+  comp.textContent = '';
+  SERIES.forEach(function (s) {
+    var row = tag('div', 'comp-i');
+    var d = tag('span', 'comp-d');
+    d.style.setProperty('--c', s.color);
+    row.appendChild(d);
+    row.appendChild(tag('span', 'comp-n', s.short));
+    row.appendChild(tag('span', 'comp-c', s.books.length + ' 本 · ' + s.totalPages + ' 页'));
+    comp.appendChild(row);
+  });
+}
+
+/* SECTION: render series */
+function openSeries(s) {
+  var v = el('v-series');
+  v.textContent = '';
+  v.style.setProperty('--c', s.color);
+
+  var head = tag('div', 'shero');
+  head.style.background = s.color;
+  head.appendChild(tag('div', 'shero-code', s.code));
+  head.appendChild(tag('div', 'shero-n', s.short));
+  head.appendChild(tag('div', 'shero-full', s.name));
+  head.appendChild(tag('div', 'shero-meta', s.books.length + ' 本面料册 · ' + s.totalPages + ' 页色卡'));
+  v.appendChild(head);
+
+  var panel = tag('div', 'panel');
+  panel.style.setProperty('--c', s.color);
+  panel.appendChild(tag('div', 'p-label', '系列定位'));
+  panel.appendChild(tag('div', 'p-body', s.intro));
+  panel.appendChild(tag('div', 'p-rule'));
+  var hl = tag('div', 'hl');
+  s.highlights.forEach(function (h) { hl.appendChild(tag('div', 'hl-i', h)); });
+  panel.appendChild(hl);
+  v.appendChild(panel);
+
+  var sh = tag('div', 'sh');
+  sh.appendChild(tag('div', 'sh-t', '面料册清单'));
+  sh.appendChild(tag('div', 'sh-s', '共 ' + s.books.length + ' 本'));
+  v.appendChild(sh);
+
+  s.books.forEach(function (b) { v.appendChild(makeBookRow(s, b)); });
+
+  var note = tag('div', 'note');
+  note.textContent = '点击任意册子即可逐页翻阅高清色卡。本站仅提供在线阅读，不提供原册文件下载。';
+  v.appendChild(note);
+
+  show('series', s.short);
+}
+
+/* SECTION: reader state */
+var R = {
+  book: null, pages: [], idx: 0,
+  bmp: null, scale: 1, x: 0, y: 0,
+  fitW: 1, fitH: 1, loadedSeq: 0,
+  level: 'pre', hdBusy: false
+};
+var hdTimer = null, hdAbort = null;
+
+function openReader(s, b) {
+  R.book = b;
+  R.pages = b.pages;
+  R.idx = 0;
+  el('rdTitle').textContent = b.name;
+  el('rdHint').classList.remove('off');
+  el('reader').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  resize();
+  goTo(0);
+}
+
+function closeReader() {
+  el('reader').classList.remove('on');
+  document.body.style.overflow = '';
+  clearTimeout(hdTimer);
+  if (hdAbort) { hdAbort.abort(); hdAbort = null; }
+  R.bmp = null;
+  draw();
+}
+
+function goTo(i) {
+  if (!R.pages.length) return;
+  R.idx = Math.max(0, Math.min(R.pages.length - 1, i));
+  el('rdPage').textContent = (R.idx + 1) + ' / ' + R.pages.length;
+  loadPage(R.idx);
+}
+
+/* SECTION: reader load (两级加载：小图秒开，停留或放大自动换高清；canvas 渲染不留可保存图元素) */
+function toBitmap(blob) {
+  if (createImageBitmap) { return createImageBitmap(blob); }
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    var u = URL.createObjectURL(blob);
+    img.onload = function () { resolve(img); };
+    img.onerror = reject;
+    img.src = u;
+  });
+}
+
+function loadPage(i) {
+  var seq = ++R.loadedSeq;
+  R.level = 'pre';
+  R.hdBusy = false;
+  clearTimeout(hdTimer);
+  if (hdAbort) { hdAbort.abort(); hdAbort = null; }
+  el('rdLoad').classList.remove('off');
+
+  // 先取小预览图，翻页立刻可见
+  fetch(R.book.previews[i], { cache: 'force-cache' }).then(function (r) {
+    if (!r.ok) { throw new Error(String(r.status)); }
+    return r.blob();
+  }).then(toBitmap).then(function (bmp) {
+    if (seq !== R.loadedSeq) { return; }
+    R.bmp = bmp;
+    resetView();
+    draw();
+    el('rdLoad').classList.add('off');
+    scheduleHD();
+    preload(i + 1);
+    preload(i - 1);
+    preload(i + 2);
+  }).catch(function () {
+    if (seq !== R.loadedSeq) { return; }
+    el('rdLoad').classList.add('off');
+    el('rdHint').textContent = '这一页没能载入，请返回重试';
+  });
+}
+
+/* 停留约 0.3 秒即后台取高清；快速连续翻页时请求会被取消，只花小图的流量 */
+function scheduleHD() {
+  clearTimeout(hdTimer);
+  hdTimer = setTimeout(fetchHD, 300);
+}
+
+/* 放大时立即取高清，不等停留 */
+function ensureHD() {
+  if (R.scale >= 1.35) { clearTimeout(hdTimer); fetchHD(); }
+}
+
+function fetchHD() {
+  if (R.level === 'hd' || R.hdBusy || !R.book) return;
+  R.hdBusy = true;
+  var seq = R.loadedSeq, idx = R.idx;
+  hdAbort = new AbortController();
+  fetch(R.book.hds[idx], { cache: 'force-cache', signal: hdAbort.signal }).then(function (r) {
+    if (!r.ok) { throw new Error(String(r.status)); }
+    return r.blob();
+  }).then(toBitmap).then(function (bmp) {
+    R.hdBusy = false;
+    if (seq !== R.loadedSeq || idx !== R.idx) { return; }
+    var st = el('stage');
+    var cx = (st.clientWidth / 2 - R.x) / (R.fitW * R.scale);
+    var cy = (st.clientHeight / 2 - R.y) / (R.fitH * R.scale);
+    R.bmp = bmp;
+    R.level = 'hd';
+    resetViewKeep();
+    R.x = st.clientWidth / 2 - R.fitW * R.scale * cx;
+    R.y = st.clientHeight / 2 - R.fitH * R.scale * cy;
+    clampView();
+    draw();
+  }).catch(function () { R.hdBusy = false; });
+}
+
+/* 换图时按新分辨率重算适配尺寸，但保留缩放倍数 */
+function resetViewKeep() {
+  var st = el('stage');
+  var sz = bmpSize();
+  var pad = 12;
+  var k = Math.min((st.clientWidth - pad * 2) / sz.w, (st.clientHeight - pad * 2) / sz.h);
+  R.fitW = sz.w * k;
+  R.fitH = sz.h * k;
+}
+
+/* 提前取相邻页的小图，翻页更顺 */
+function preload(i) {
+  if (i < 0 || i >= R.pages.length) return;
+  fetch(R.book.previews[i], { cache: 'force-cache' }).catch(function () {});
+}
+
+/* SECTION: reader draw */
+var cv = el('cv');
+var ctx = cv.getContext('2d');
+
+function bmpSize() {
+  var b = R.bmp;
+  if (!b) return { w: 1, h: 1 };
+  return { w: b.width || 1, h: b.height || 1 };
+}
+
+function resize() {
+  var st = el('stage');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.style.width = st.clientWidth + 'px';
+  cv.style.height = st.clientHeight + 'px';
+  cv.width = Math.round(st.clientWidth * dpr);
+  cv.height = Math.round(st.clientHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (R.bmp) { resetView(); }
+  draw();
+}
+
+function resetView() {
+  var st = el('stage');
+  var sz = bmpSize();
+  var pad = 12;
+  var k = Math.min((st.clientWidth - pad * 2) / sz.w, (st.clientHeight - pad * 2) / sz.h);
+  R.fitW = sz.w * k;
+  R.fitH = sz.h * k;
+  R.scale = 1;
+  R.x = (st.clientWidth - R.fitW) / 2;
+  R.y = (st.clientHeight - R.fitH) / 2;
+}
+
+function clampView() {
+  var st = el('stage');
+  var w = R.fitW * R.scale, h = R.fitH * R.scale;
+  // 图比屏幕大：允许拖到露出任意边缘，但不拖出空白；图比屏幕小：居中
+  if (w >= st.clientWidth) {
+    R.x = Math.max(st.clientWidth - w, Math.min(0, R.x));
+  } else {
+    R.x = (st.clientWidth - w) / 2;
+  }
+  if (h >= st.clientHeight) {
+    R.y = Math.max(st.clientHeight - h, Math.min(0, R.y));
+  } else {
+    R.y = (st.clientHeight - h) / 2;
+  }
+}
+
+function draw() {
+  var st = el('stage');
+  ctx.clearRect(0, 0, st.clientWidth, st.clientHeight);
+  if (!R.bmp) return;
+  var sz = bmpSize();
+  var w = R.fitW * R.scale, h = R.fitH * R.scale;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(R.bmp, R.x, R.y, w, h);
+}
+
+/* SECTION: reader gestures (拖拽/双击/双指缩放/左右滑动翻页) */
+var g = { pts: {}, mode: '', startX: 0, startY: 0, lastX: 0, lastY: 0, lastDist: 0, baseScale: 1, moved: false, lastTap: 0 };
+
+function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+var stage = el('stage');
+
+stage.addEventListener('pointerdown', function (e) {
+  stage.setPointerCapture(e.pointerId);
+  g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+  var ids = Object.keys(g.pts);
+  if (ids.length === 2) {
+    g.mode = 'pinch';
+    var p = g.pts[ids[0]], q = g.pts[ids[1]];
+    g.lastDist = dist(p, q);
+    g.baseScale = R.scale;
+  } else {
+    g.mode = 'pan';
+    g.startX = g.lastX = e.clientX;
+    g.startY = g.lastY = e.clientY;
+    g.moved = false;
+  }
+  el('rdHint').classList.add('off');
+});
+
+stage.addEventListener('pointermove', function (e) {
+  if (!g.pts[e.pointerId]) return;
+  g.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+  var ids = Object.keys(g.pts);
+  var rect = stage.getBoundingClientRect();
+
+  if (g.mode === 'pinch' && ids.length >= 2) {
+    var p = g.pts[ids[0]], q = g.pts[ids[1]];
+    var d = dist(p, q);
+    if (g.lastDist > 0) {
+      var raw = g.baseScale * (d / g.lastDist);
+      R.scale = Math.max(1, Math.min(6, raw));
+      clampView();
+      draw();
+      ensureHD();
+    }
+    return;
+  }
+
+  if (g.mode === 'pan') {
+    var dx = e.clientX - g.lastX, dy = e.clientY - g.lastY;
+    if (Math.abs(e.clientX - g.startX) > 6 || Math.abs(e.clientY - g.startY) > 6) { g.moved = true; }
+    if (R.scale > 1.01) {
+      R.x += dx; R.y += dy;
+      clampView();
+      draw();
+    } else if (Math.abs(dy) > Math.abs(dx)) {
+      R.y += dy * 0.6;
+      draw();
+    }
+    g.lastX = e.clientX; g.lastY = e.clientY;
+  }
+});
+
+function endGesture(e) {
+  var wasPan = g.mode === 'pan';
+  delete g.pts[e.pointerId];
+  if (Object.keys(g.pts).length > 0) { return; }
+  g.mode = '';
+
+  var st = el('stage');
+  var dx = e.clientX - g.startX;
+  var dy = e.clientY - g.startY;
+
+  // 未放大时左右滑动翻页
+  if (wasPan && R.scale <= 1.01 && Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    goTo(R.idx + (dx < 0 ? 1 : -1));
+    return;
+  }
+
+  // 松手后回弹到可视范围
+  if (R.scale <= 1.01) { resetView(); draw(); }
+  else { clampView(); draw(); }
+
+  // 双击放大 / 还原
+  var now = Date.now();
+  if (!g.moved && now - g.lastTap < 300) {
+    var rect = stage.getBoundingClientRect();
+    var px = e.clientX - rect.left, py = e.clientY - rect.top;
+    if (R.scale > 1.01) {
+      resetView();
+    } else {
+      var cx = (px - R.x) / R.fitW, cy = (py - R.y) / R.fitH;
+      R.scale = 2.6;
+      R.x = px - R.fitW * R.scale * cx;
+      R.y = py - R.fitH * R.scale * cy;
+      clampView();
+    }
+    draw();
+    ensureHD();
+    g.lastTap = 0;
+  } else {
+    g.lastTap = now;
+  }
+}
+stage.addEventListener('pointerup', endGesture);
+stage.addEventListener('pointercancel', endGesture);
+
+// 桌面端滚轮缩放
+stage.addEventListener('wheel', function (e) {
+  if (!el('reader').classList.contains('on')) return;
+  e.preventDefault();
+  var rect = stage.getBoundingClientRect();
+  var px = e.clientX - rect.left, py = e.clientY - rect.top;
+  var cx = (px - R.x) / (R.fitW * R.scale), cy = (py - R.y) / (R.fitH * R.scale);
+  R.scale = Math.max(1, Math.min(6, R.scale * (e.deltaY < 0 ? 1.18 : 0.85)));
+  R.x = px - R.fitW * R.scale * cx;
+  R.y = py - R.fitH * R.scale * cy;
+  clampView();
+  draw();
+  ensureHD();
+}, { passive: false });
+
+document.addEventListener('keydown', function (e) {
+  if (!el('reader').classList.contains('on')) return;
+  if (e.key === 'ArrowRight') { goTo(R.idx + 1); }
+  if (e.key === 'ArrowLeft') { goTo(R.idx - 1); }
+  if (e.key === 'Escape') { closeReader(); }
+});
+
+/* 手机端长按另存的常见入口一律屏蔽（图片绘制在 canvas 上，本就没有可保存的图元素）*/
+cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+cv.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+/* SECTION: search */
+var searchReady = false;
+function renderSearch() {
+  if (searchReady) { filter(); return; }
+  searchReady = true;
+  var chips = el('chips');
+  chips.textContent = '';
+  HOT.forEach(function (h) {
+    var c = tag('button', 'chip', h);
+    c.type = 'button';
+    c.addEventListener('click', function () {
+      var kw = el('kw');
+      kw.value = kw.value.trim() === h ? '' : h;
+      filter();
+    });
+    chips.appendChild(c);
+  });
+  filter();
+}
+function filter() {
+  var raw = el('kw').value;
+  var k = raw.trim().toLowerCase();
+  var hits = k ? ALL.filter(function (r) { return r.key.indexOf(k) > -1; }) : ALL;
+
+  el('kwClr').classList.toggle('on', raw.length > 0);
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.classList.toggle('on', c.textContent === raw.trim());
+  });
+
+  el('cnt').textContent = '';
+  el('cnt').appendChild(tag('span', null, '共 ' + hits.length + ' 本'));
+  if (hits.length !== ALL.length) {
+    el('cnt').appendChild(tag('em', null, '/ 全部 ' + ALL.length + ' 本'));
+  }
+
+  var box = el('results');
+  box.textContent = '';
+  hits.forEach(function (r) { box.appendChild(makeBookRow(r.s, r.b)); });
+  el('empty').style.display = hits.length ? 'none' : 'block';
+}
+
+/* SECTION: events */
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.addEventListener('click', function () {
+    var k = t.getAttribute('data-tab');
+    closeReader();
+    if (k === 'search') { renderSearch(); }
+    show(k, k === 'home' ? '深圳红坊织里特殊材料中心' : (k === 'search' ? '找册子' : '关于'));
+  });
+});
+el('back').addEventListener('click', function () { show('home', '深圳红坊织里特殊材料中心'); });
+el('rdBack').addEventListener('click', closeReader);
+el('kw').addEventListener('input', filter);
+el('kwClr').addEventListener('click', function () { el('kw').value = ''; filter(); el('kw').focus(); });
+window.addEventListener('resize', function () { if (el('reader').classList.contains('on')) { resize(); } });
+window.addEventListener('orientationchange', function () { setTimeout(function () { if (el('reader').classList.contains('on')) { resize(); } }, 220); });
+
+/* SECTION: boot */
+renderHome();
+show('home', '深圳红坊织里特殊材料中心');
+</script>
+</body>
+</html>
